@@ -38,6 +38,11 @@ def score(line):
     points -= abs(112 - len(line)) // 4
     points += 10 if line.endswith("prod.") else 0
     points += 6 if line.startswith("Good news:") else 0
+    # The fatal flaw must be stated as the agent's own definition:
+    # that confession is what makes the confidence funny and true.
+    points += 8 if "I defined" in line else 0
+    # Penalise vague closers that hide the production moment.
+    points -= 4 if line.endswith("Shipping it.") else 0
     return points
 
 def main():
